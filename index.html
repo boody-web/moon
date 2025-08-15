@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Romantic Moon</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: radial-gradient(circle at 50% 50%, #1b1b2f, #0f0f1a);
+      color: #fff;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    .romance-line {
+      font-size: 2em;
+      opacity: 0;
+      transition: opacity 1s ease;
+      margin-bottom: 20px;
+      color: #f9c9ff;
+    }
+    .romance-line.show {
+      opacity: 1;
+    }
+    .moon {
+      font-size: 100px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    .moon:hover {
+      transform: scale(1.1);
+    }
+    .ask {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 15px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .btns {
+      margin-top: 10px;
+      display: flex;
+      gap: 10px;
+    }
+    button {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+      color: white;
+      font-size: 16px;
+    }
+    .yes {
+      background: #28a745;
+    }
+    .no {
+      background: #dc3545;
+    }
+  </style>
+</head>
+<body>
+  <h1 id="line" class="romance-line">"Not a second, a moment, or a day goes by without you on my mind,I’ve always loved you, and I always will. The ones before you were just passing time, but you… you’re different. You’re my love, my angel, and I’ll wait for you forever. I love you manonty."
+</h1>
+  <div id="moon" class="moon">🌙</div>
+
+  <div class="ask">
+    <h4>will you wait for me?</h4>
+    <div class="btns">
+      <button class="yes" id="yesBtn">Yes</button>
+      <button class="no" id="noBtn">No</button>
+    </div>
+  </div>
+
+  <!-- EmailJS -->
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+  <script>
+    // حط القيم اللي جبتها من EmailJS
+    const SERVICE_ID = "service_qnmc1i6";
+    const TEMPLATE_ID = "template_c0r9acn";
+    const PUBLIC_KEY = "yo7ecuhfLdtVEI35G";
+
+    emailjs.init(PUBLIC_KEY);
+
+    function sendEmail(answer) {
+      emailjs.send(SERVICE_ID, TEMPLATE_ID, { answer: answer })
+        .then(function(response) {
+          alert("تم إرسال الرد: " + answer);
+        }, function(error) {
+          alert("حصل خطأ: " + JSON.stringify(error));
+        });
+    }
+
+    document.getElementById("moon").addEventListener("click", function() {
+      document.getElementById("line").classList.add("show");
+    });
+
+    document.getElementById("yesBtn").addEventListener("click", function() {
+      sendEmail("Yes");
+    });
+
+    document.getElementById("noBtn").addEventListener("click", function() {
+      sendEmail("No");
+    });
+  </script>
+</body>
+</html>
